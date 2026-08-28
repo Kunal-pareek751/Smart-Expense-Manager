@@ -1,0 +1,404 @@
+﻿{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings â€” SmartSpend</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="{% static 'css/style.css' %}" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary-custom sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="{% url 'dashboard' %}">
+                <i class="bi bi-wallet2 brand-icon"></i>SmartSpend
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'dashboard' %}"><i class="bi bi-speedometer2 me-1"></i>Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'expenses' %}"><i class="bi bi-receipt me-1"></i>Expenses</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'budgets' %}"><i class="bi bi-speedometer me-1"></i>Budgets</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'reports' %}"><i class="bi bi-graph-up me-1"></i>Reports</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'ai_advisor' %}"><i class="bi bi-robot me-1"></i>AI Advisor</a>
+                    </li>
+                </ul>
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'profile' %}"><i class="bi bi-person-circle me-1"></i>Profile</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="{% url 'settings' %}"><i class="bi bi-gear me-1"></i>Settings</a>
+                    </li>
+                    <li class="nav-item ms-lg-2">
+                        <a class="nav-link logout-link" href="{% url 'index' %}"><i class="bi bi-box-arrow-right me-1"></i>Logout</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container py-4">
+        <div id="alert-container"></div>
+
+        <!-- Page Header -->
+        <div class="page-header">
+            <h1>Settings</h1>
+            <p class="text-secondary mb-2">Customize your SmartSpend experience and preferences.</p>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="{% url 'dashboard' %}" class="text-decoration-none">Dashboard</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Settings</li>
+                </ol>
+            </nav>
+        </div>
+
+        <div id="settings-alert"></div>
+
+        <!-- Mobile Nav Dropdown -->
+        <div class="d-lg-none mb-3">
+            <div class="dropdown">
+                <button class="btn btn-outline-secondary dropdown-toggle w-100 text-start" type="button" id="settings-nav-dropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                    <i class="bi bi-list-ul me-2"></i>Profile
+                </button>
+                <ul class="dropdown-menu w-100" aria-labelledby="settings-nav-dropdown">
+                    <li><button class="dropdown-item settings-tab-btn" data-settings-tab="profile"><i class="bi bi-person me-2"></i>Profile</button></li>
+                    <li><button class="dropdown-item settings-tab-btn" data-settings-tab="preferences"><i class="bi bi-sliders me-2"></i>Preferences</button></li>
+                    <li><button class="dropdown-item settings-tab-btn" data-settings-tab="notifications"><i class="bi bi-bell me-2"></i>Notifications</button></li>
+                    <li><button class="dropdown-item settings-tab-btn" data-settings-tab="security"><i class="bi bi-shield-lock me-2"></i>Security</button></li>
+                    <li><button class="dropdown-item settings-tab-btn" data-settings-tab="privacy"><i class="bi bi-eye-slash me-2"></i>Privacy</button></li>
+                    <li><button class="dropdown-item settings-tab-btn" data-settings-tab="account"><i class="bi bi-person-gear me-2"></i>Account</button></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <!-- Desktop Sidebar Nav -->
+            <div class="col-lg-3 d-none d-lg-block">
+                <div class="card settings-sidebar">
+                    <div class="list-group list-group-flush">
+                        <button class="list-group-item list-group-item-action settings-tab-btn active" data-settings-tab="profile">
+                            <i class="bi bi-person me-2"></i>Profile
+                        </button>
+                        <button class="list-group-item list-group-item-action settings-tab-btn" data-settings-tab="preferences">
+                            <i class="bi bi-sliders me-2"></i>Preferences
+                        </button>
+                        <button class="list-group-item list-group-item-action settings-tab-btn" data-settings-tab="notifications">
+                            <i class="bi bi-bell me-2"></i>Notifications
+                        </button>
+                        <button class="list-group-item list-group-item-action settings-tab-btn" data-settings-tab="security">
+                            <i class="bi bi-shield-lock me-2"></i>Security
+                        </button>
+                        <button class="list-group-item list-group-item-action settings-tab-btn" data-settings-tab="privacy">
+                            <i class="bi bi-eye-slash me-2"></i>Privacy
+                        </button>
+                        <button class="list-group-item list-group-item-action settings-tab-btn" data-settings-tab="account">
+                            <i class="bi bi-person-gear me-2"></i>Account
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Settings Content -->
+            <div class="col-lg-9">
+
+                <!-- ===== Profile Section ===== -->
+                <div class="settings-section active" id="section-profile">
+                    <div class="card mb-4">
+                        <div class="card-header"><i class="bi bi-person me-1"></i> Profile Information</div>
+                        <div class="card-body">
+                            <p class="text-secondary small mb-3">Your profile information is managed from the <a href="{% url 'profile' %}" class="text-decoration-none">Profile page</a>.</p>
+                            <div class="d-flex align-items-center gap-3">
+                                <a href="{% url 'profile' %}" class="btn btn-outline-primary btn-sm"><i class="bi bi-pencil-square me-1"></i>Edit Profile</a>
+                                <a href="{% url 'profile' %}" class="btn btn-outline-secondary btn-sm"><i class="bi bi-key me-1"></i>Change Password</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ===== Preferences Section ===== -->
+                <div class="settings-section" id="section-preferences">
+                    <div class="card mb-4">
+                        <div class="card-header"><i class="bi bi-sliders me-1"></i> Display Preferences</div>
+                        <div class="card-body">
+                            <div class="row g-4">
+                                <div class="col-md-6">
+                                    <label for="pref-currency" class="form-label fw-semibold">Currency</label>
+                                    <select class="form-select" id="pref-currency" aria-label="Select currency">
+                                        <option value="INR">&#8377; INR &mdash; Indian Rupee</option>
+                                        <option value="USD">$ USD &mdash; US Dollar</option>
+                                        <option value="EUR">&euro; EUR &mdash; Euro</option>
+                                        <option value="GBP">&pound; GBP &mdash; British Pound</option>
+                                    </select>
+                                    <div class="mt-2 p-2 bg-light rounded small">
+                                        <span class="text-secondary">Preview:</span>
+                                        <span id="currency-preview-value" class="fw-bold ms-1">&#8377;1,500</span>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="pref-date-format" class="form-label fw-semibold">Date Format</label>
+                                    <select class="form-select" id="pref-date-format" aria-label="Select date format">
+                                        <option value="DD/MM/YYYY">DD/MM/YYYY</option>
+                                        <option value="MM/DD/YYYY">MM/DD/YYYY</option>
+                                        <option value="YYYY-MM-DD">YYYY-MM-DD</option>
+                                    </select>
+                                    <div class="mt-2 p-2 bg-light rounded small">
+                                        <span class="text-secondary">Preview:</span>
+                                        <span id="date-format-preview" class="fw-bold ms-1">18/08/2026</span>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="pref-first-day" class="form-label fw-semibold">First Day of Week</label>
+                                    <select class="form-select" id="pref-first-day" aria-label="Select first day of week">
+                                        <option value="Monday">Monday</option>
+                                        <option value="Sunday">Sunday</option>
+                                        <option value="Saturday">Saturday</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="pref-theme" class="form-label fw-semibold">Theme</label>
+                                    <select class="form-select" id="pref-theme" aria-label="Select theme">
+                                        <option value="system">System Default</option>
+                                        <option value="light">Light</option>
+                                        <option value="dark">Dark</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <button type="button" id="save-preferences-btn" class="btn btn-primary mt-4 px-4">
+                                <i class="bi bi-check-lg me-1"></i>Save Preferences
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ===== Notifications Section ===== -->
+                <div class="settings-section" id="section-notifications">
+                    <div class="card mb-4">
+                        <div class="card-header"><i class="bi bi-bell me-1"></i> Notification Preferences</div>
+                        <div class="card-body">
+                            <div class="setting-row">
+                                <div class="form-check form-switch">
+                                    <input class="form-check-input" type="checkbox" id="toggle-budget-alerts" role="switch" aria-label="Budget alerts toggle">
+                                    <label class="form-check-label fw-semibold" for="toggle-budget-alerts">Budget Alerts</label>
+                                </div>
+                                <p class="text-secondary small mb-0 mt-1">Notify me when I approach my budget limit.</p>
+                            </div>
+                            <hr>
+                            <div class="setting-row">
+                                <div class="form-check form-switch">
+                                    <input class="form-check-input" type="checkbox" id="toggle-budget-exceeded" role="switch" aria-label="Budget exceeded toggle">
+                                    <label class="form-check-label fw-semibold" for="toggle-budget-exceeded">Budget Exceeded</label>
+                                </div>
+                                <p class="text-secondary small mb-0 mt-1">Notify me when I exceed a budget.</p>
+                            </div>
+                            <hr>
+                            <div class="setting-row">
+                                <div class="form-check form-switch">
+                                    <input class="form-check-input" type="checkbox" id="toggle-monthly-report" role="switch" aria-label="Monthly report toggle">
+                                    <label class="form-check-label fw-semibold" for="toggle-monthly-report">Monthly Report</label>
+                                </div>
+                                <p class="text-secondary small mb-0 mt-1">Send me a monthly spending summary.</p>
+                            </div>
+                            <hr>
+                            <div class="setting-row">
+                                <div class="form-check form-switch">
+                                    <input class="form-check-input" type="checkbox" id="toggle-spending-insights" role="switch" aria-label="Spending insights toggle">
+                                    <label class="form-check-label fw-semibold" for="toggle-spending-insights">Spending Insights</label>
+                                </div>
+                                <p class="text-secondary small mb-0 mt-1">Show personalized spending insights.</p>
+                            </div>
+                            <hr>
+                            <div class="setting-row">
+                                <div class="form-check form-switch">
+                                    <input class="form-check-input" type="checkbox" id="toggle-product-updates" role="switch" aria-label="Product updates toggle">
+                                    <label class="form-check-label fw-semibold" for="toggle-product-updates">Product Updates</label>
+                                </div>
+                                <p class="text-secondary small mb-0 mt-1">Notify me about SmartSpend updates.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header"><i class="bi bi-speedometer me-1"></i> Budget Alert Threshold</div>
+                        <div class="card-body">
+                            <label for="budget-threshold" class="form-label fw-semibold">Alert Threshold</label>
+                            <div class="d-flex align-items-center gap-3">
+                                <input type="range" class="form-range" id="budget-threshold" min="50" max="90" step="10" style="max-width:250px;" aria-label="Budget alert threshold percentage">
+                                <span id="threshold-value" class="fw-bold text-primary" style="min-width:36px;">80%</span>
+                            </div>
+                            <p id="threshold-description" class="text-secondary small mt-2 mb-0">You'll receive a budget warning when spending reaches 80% of your limit.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ===== Security Section ===== -->
+                <div class="settings-section" id="section-security">
+                    <div class="card mb-4">
+                        <div class="card-header"><i class="bi bi-shield-lock me-1"></i> Password</div>
+                        <div class="card-body">
+                            <p class="text-secondary small mb-3">Passwords can be changed from the Profile page.</p>
+                            <a href="{% url 'profile' %}#password-form" class="btn btn-outline-primary btn-sm"><i class="bi bi-key me-1"></i>Change Password</a>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header"><i class="bi bi-pc-display me-1"></i> Active Sessions</div>
+                        <div class="card-body">
+                            <div class="d-flex align-items-center justify-content-between p-3 bg-light rounded mb-3">
+                                <div>
+                                    <div class="fw-semibold"><i class="bi bi-pc-display-horizontal me-2"></i>Windows PC &mdash; Chrome</div>
+                                    <small class="text-secondary">India &middot; Current session &middot; Active now</small>
+                                </div>
+                                <span class="badge bg-success">Active</span>
+                            </div>
+                            <button type="button" id="log-out-sessions-btn" class="btn btn-outline-secondary btn-sm">
+                                <i class="bi bi-box-arrow-right me-1"></i>Log Out Other Sessions
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ===== Privacy Section ===== -->
+                <div class="settings-section" id="section-privacy">
+                    <div class="card mb-4">
+                        <div class="card-header"><i class="bi bi-eye-slash me-1"></i> Privacy Settings</div>
+                        <div class="card-body">
+                            <div class="setting-row">
+                                <div class="form-check form-switch">
+                                    <input class="form-check-input" type="checkbox" id="toggle-analytics" role="switch" aria-label="Analytics toggle">
+                                    <label class="form-check-label fw-semibold" for="toggle-analytics">Analytics</label>
+                                </div>
+                                <p class="text-secondary small mb-0 mt-1">Allow anonymous usage analytics.</p>
+                            </div>
+                            <hr>
+                            <div class="setting-row">
+                                <div class="form-check form-switch">
+                                    <input class="form-check-input" type="checkbox" id="toggle-personalized" role="switch" aria-label="Personalized insights toggle">
+                                    <label class="form-check-label fw-semibold" for="toggle-personalized">Personalized Insights</label>
+                                </div>
+                                <p class="text-secondary small mb-0 mt-1">Allow SmartSpend to use my expense data for personalized insights.</p>
+                            </div>
+                            <hr>
+                            <div class="setting-row">
+                                <div class="form-check form-switch">
+                                    <input class="form-check-input" type="checkbox" id="toggle-private-data" role="switch" aria-label="Data visibility toggle">
+                                    <label class="form-check-label fw-semibold" for="toggle-private-data">Data Visibility</label>
+                                </div>
+                                <p class="text-secondary small mb-0 mt-1">Keep financial information private.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header"><i class="bi bi-download me-1"></i> Your Data</div>
+                        <div class="card-body">
+                            <p class="text-secondary small mb-3">Export a copy of your profile, preferences, and expense summary as a JSON file. This file does not contain passwords or authentication data.</p>
+                            <button type="button" id="export-data-btn" class="btn btn-outline-primary btn-sm">
+                                <i class="bi bi-download me-1"></i>Export My Data
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ===== Account Section ===== -->
+                <div class="settings-section" id="section-account">
+                    <div class="card mb-4">
+                        <div class="card-header"><i class="bi bi-person-check me-1"></i> Account Status</div>
+                        <div class="card-body">
+                            <div class="d-flex align-items-center gap-2 mb-3">
+                                <span class="text-secondary">Status:</span>
+                                <span class="badge bg-success">Active</span>
+                            </div>
+                            <button type="button" id="logout-btn" class="btn btn-outline-secondary btn-sm">
+                                <i class="bi bi-box-arrow-right me-1"></i>Log Out
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="card border-danger">
+                        <div class="card-header text-danger fw-bold">
+                            <i class="bi bi-exclamation-triangle me-1"></i> Danger Zone
+                        </div>
+                        <div class="card-body">
+                            <p class="text-secondary small mb-3">Deleting your account is permanent and cannot be undone.</p>
+                            <button type="button" id="delete-account-btn" class="btn btn-danger btn-sm">
+                                <i class="bi bi-trash me-1"></i>Delete Account
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Logout Modal -->
+    <div class="modal fade" id="logout-modal" tabindex="-1" aria-labelledby="logout-modal-label" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="logout-modal-label"><i class="bi bi-box-arrow-right me-2"></i>Log Out</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">Are you sure you want to log out?</div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-danger" id="confirm-logout-btn">Log Out</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete Account Modal -->
+    <div class="modal fade" id="delete-modal" tabindex="-1" aria-labelledby="delete-modal-label" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title text-danger" id="delete-modal-label"><i class="bi bi-exclamation-triangle-fill me-2"></i>Delete your account?</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <p>This action cannot be undone. All your data will be permanently removed.</p>
+                    <div class="alert alert-warning small mb-0">
+                        <i class="bi bi-info-circle me-1"></i>Self-service account deletion is not available yet.
+                    </div>
+                </div>
+                <div class="modal-footer border-0">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-danger" id="confirm-delete-btn">Delete Account</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="app-footer mt-4">
+        <div class="container text-center">
+            <p class="mb-0 small">&copy; 2026 SmartSpend. Track smart, spend smarter.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{% static 'js/config.js' %}"></script>
+    <script src="{% static 'js/api.js' %}"></script>
+    <script src="{% static 'js/main.js' %}"></script>
+    <script src="{% static 'js/settings.js' %}"></script>
+</body>
+</html>

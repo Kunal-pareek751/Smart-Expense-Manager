@@ -1,0 +1,303 @@
+﻿{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard â€” SmartSpend</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="{% static 'css/style.css' %}" rel="stylesheet">
+</head>
+<body class="dashboard-body">
+
+    <!-- Mobile Top Bar -->
+    <nav class="dash-topbar d-lg-none">
+        <button class="btn btn-link p-1" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebarOffcanvas" aria-label="Open menu">
+            <i class="bi bi-list fs-4 text-white"></i>
+        </button>
+        <a href="{% url 'dashboard' %}" class="navbar-brand text-white mb-0">
+            <i class="bi bi-wallet2 me-1"></i>SmartSpend
+        </a>
+        <div style="width: 32px;"></div>
+    </nav>
+
+    <!-- Sidebar (Desktop) -->
+    <aside class="dash-sidebar d-none d-lg-flex" id="dashSidebar">
+        <div class="sidebar-brand">
+            <a href="{% url 'dashboard' %}" class="text-white text-decoration-none fw-bold">
+                <i class="bi bi-wallet2 me-2"></i>SmartSpend
+            </a>
+        </div>
+        <nav class="sidebar-nav flex-grow-1">
+            <a href="{% url 'dashboard' %}" class="nav-link active">
+                <i class="bi bi-speedometer2"></i>Dashboard
+            </a>
+            <a href="{% url 'expenses' %}" class="nav-link">
+                <i class="bi bi-receipt"></i>Expenses
+            </a>
+            <a href="{% url 'budgets' %}" class="nav-link">
+                <i class="bi bi-speedometer"></i>Budgets
+            </a>
+            <a href="{% url 'reports' %}" class="nav-link">
+                <i class="bi bi-graph-up"></i>Reports
+            </a>
+            <a href="{% url 'ai_advisor' %}" class="nav-link">
+                <i class="bi bi-robot"></i>AI Advisor
+            </a>
+            <hr class="border-light border-opacity-25 mx-3 my-3">
+            <a href="{% url 'profile' %}" class="nav-link">
+                <i class="bi bi-person"></i>Profile
+            </a>
+            <a href="{% url 'settings' %}" class="nav-link">
+                <i class="bi bi-gear"></i>Settings
+            </a>
+            <a href="{% url 'index' %}" class="nav-link logout-link mt-auto">
+                <i class="bi bi-box-arrow-left"></i>Logout
+            </a>
+        </nav>
+    </aside>
+
+    <!-- Sidebar Offcanvas (Mobile) -->
+    <div class="offcanvas offcanvas-start dash-offcanvas" tabindex="-1" id="sidebarOffcanvas" aria-label="Dashboard navigation">
+        <div class="offcanvas-header">
+            <h6 class="offcanvas-title fw-bold text-white">
+                <i class="bi bi-wallet2 me-1"></i>SmartSpend
+            </h6>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body p-0">
+            <nav class="sidebar-nav d-flex flex-column">
+                <a href="{% url 'dashboard' %}" class="nav-link active">
+                    <i class="bi bi-speedometer2"></i>Dashboard
+                </a>
+                <a href="{% url 'expenses' %}" class="nav-link">
+                    <i class="bi bi-receipt"></i>Expenses
+                </a>
+                <a href="{% url 'budgets' %}" class="nav-link">
+                    <i class="bi bi-speedometer"></i>Budgets
+                </a>
+                <a href="{% url 'reports' %}" class="nav-link">
+                    <i class="bi bi-graph-up"></i>Reports
+                </a>
+                <a href="{% url 'ai_advisor' %}" class="nav-link">
+                    <i class="bi bi-robot"></i>AI Advisor
+                </a>
+                <hr class="border-light border-opacity-25 mx-3 my-3">
+                <a href="{% url 'profile' %}" class="nav-link">
+                    <i class="bi bi-person"></i>Profile
+                </a>
+                <a href="{% url 'settings' %}" class="nav-link">
+                    <i class="bi bi-gear"></i>Settings
+                </a>
+                <a href="{% url 'index' %}" class="nav-link logout-link mt-auto">
+                    <i class="bi bi-box-arrow-left"></i>Logout
+                </a>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Main Content Area -->
+    <div class="dash-main">
+        <!-- Desktop Navbar (top of content) -->
+        <nav class="dash-topnav d-none d-lg-flex">
+            <div>
+                <h1 class="dash-greeting mb-0" id="dashboard-greeting">Good evening, Kunal</h1>
+                <p class="text-secondary small mb-0">Here's an overview of your finances this month.</p>
+            </div>
+            <div class="d-flex align-items-center gap-3">
+                <div class="dropdown">
+                    <button class="btn btn-outline-secondary btn-sm dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        <i class="bi bi-calendar3 me-1"></i>August 2026
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li><a class="dropdown-item active" href="#">August 2026</a></li>
+                        <li><a class="dropdown-item" href="#">July 2026</a></li>
+                        <li><a class="dropdown-item" href="#">June 2026</a></li>
+                        <li><a class="dropdown-item" href="#">May 2026</a></li>
+                    </ul>
+                </div>
+                <a href="{% url 'add_expense' %}" class="btn btn-primary btn-sm">
+                    <i class="bi bi-plus-lg me-1"></i>Add Expense
+                </a>
+            </div>
+        </nav>
+
+        <!-- Mobile Header -->
+        <div class="d-lg-none px-3 pt-3 pb-2">
+            <h5 class="mb-0 fw-bold" id="dashboard-greeting-mobile">Good evening, Kunal</h5>
+            <p class="text-secondary small mb-2">Here's an overview of your finances this month.</p>
+            <div class="d-flex gap-2">
+                <select class="form-select form-select-sm" style="width: auto;" aria-label="Select month">
+                    <option selected>August 2026</option>
+                    <option>July 2026</option>
+                    <option>June 2026</option>
+                </select>
+                <a href="{% url 'add_expense' %}" class="btn btn-primary btn-sm">
+                    <i class="bi bi-plus-lg me-1"></i>Add Expense
+                </a>
+            </div>
+        </div>
+
+        <!-- Dashboard Content (loaded by JS) -->
+        <div id="alert-container" class="px-3 px-lg-4 pt-3"></div>
+        <div id="dashboard-content" class="px-3 px-lg-4 pb-4">
+
+            <!-- Summary Cards -->
+            <div class="row g-3 mb-4 pt-3 pt-lg-0" id="summary-cards"></div>
+
+            <!-- Budget Alert -->
+            <div id="budget-alert" class="mb-4"></div>
+
+            <!-- Quick Actions -->
+            <div class="row g-3 mb-4">
+                <div class="col-sm-4">
+                    <a href="{% url 'add_expense' %}" class="card stat-card text-decoration-none quick-action-card">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="stat-icon bg-primary bg-opacity-10 text-primary-custom">
+                                <i class="bi bi-plus-lg"></i>
+                            </div>
+                            <div>
+                                <div class="stat-label mb-0">Add Expense</div>
+                                <div class="small text-secondary">Record a new expense</div>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-sm-4">
+                    <a href="{% url 'budgets' %}" class="card stat-card text-decoration-none quick-action-card">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="stat-icon bg-success bg-opacity-10 text-success-custom">
+                                <i class="bi bi-speedometer"></i>
+                            </div>
+                            <div>
+                                <div class="stat-label mb-0">Set Budget</div>
+                                <div class="small text-secondary">Manage budget limits</div>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-sm-4">
+                    <a href="{% url 'reports' %}" class="card stat-card text-decoration-none quick-action-card">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="stat-icon" style="background-color: rgba(23,162,184,0.1); color: var(--info);">
+                                <i class="bi bi-bar-chart-line"></i>
+                            </div>
+                            <div>
+                                <div class="stat-label mb-0">View Reports</div>
+                                <div class="small text-secondary">Analyze your spending</div>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Charts Row -->
+            <div class="row g-4 mb-4">
+                <div class="col-lg-5">
+                    <div class="card h-100">
+                        <div class="card-header d-flex justify-content-between align-items-center">
+                            <span><i class="bi bi-pie-chart me-1"></i> Spending by Category</span>
+                        </div>
+                        <div class="card-body" style="min-height: 300px;">
+                            <canvas id="categoryChart" aria-label="Doughnut chart showing spending by category" role="img"></canvas>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-7">
+                    <div class="card h-100">
+                        <div class="card-header d-flex justify-content-between align-items-center">
+                            <span><i class="bi bi-graph-up me-1"></i> Monthly Spending Trend</span>
+                        </div>
+                        <div class="card-body" style="min-height: 300px;">
+                            <canvas id="monthlyChart" aria-label="Bar chart showing monthly spending trend" role="img"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Budget Overview Bar -->
+            <div class="card mb-4">
+                <div class="card-body">
+                    <div class="row align-items-center">
+                        <div class="col-md-2 mb-2 mb-md-0">
+                            <div class="fw-semibold">Monthly Budget</div>
+                        </div>
+                        <div class="col-md-7 mb-2 mb-md-0">
+                            <div class="progress" style="height: 10px;">
+                                <div class="progress-bar" id="budget-progress-main" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Monthly budget progress" style="width: 0%;"></div>
+                            </div>
+                        </div>
+                        <div class="col-md-3 text-md-end">
+                            <span class="fw-semibold" id="budget-pct-main">0%</span>
+                            <span class="text-secondary small d-block" id="budget-used-main"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Transactions & Insight -->
+            <div class="row g-4 mb-4">
+                <div class="col-lg-8">
+                    <div class="card">
+                        <div class="card-header d-flex justify-content-between align-items-center">
+                            <span><i class="bi bi-clock-history me-1"></i> Recent Transactions</span>
+                            <a href="{% url 'expenses' %}" class="btn btn-sm btn-outline-primary">View All</a>
+                        </div>
+                        <div class="card-body p-0">
+                            <div class="table-responsive">
+                                <table class="table table-hover mb-0">
+                                    <thead>
+                                        <tr>
+                                            <th>Date</th>
+                                            <th>Description</th>
+                                            <th>Category</th>
+                                            <th>Payment</th>
+                                            <th class="text-end">Amount</th>
+                                            <th>Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="transactions-body">
+                                        <!-- Loaded by JS -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="card mb-4">
+                        <div class="card-body">
+                            <h6 class="fw-bold mb-2"><i class="bi bi-lightbulb text-warning me-1"></i> Spending Insight</h6>
+                            <p class="text-secondary small mb-3">
+                                Your <strong>Food</strong> expenses are currently your highest spending category.
+                                You've spent <strong id="insight-amount">â‚¹3,200</strong> on Food this month.
+                            </p>
+                            <a href="{% url 'reports' %}" class="btn btn-outline-primary btn-sm w-100">
+                                <i class="bi bi-bar-chart-line me-1"></i>View Detailed Report
+                            </a>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-body text-center empty-state py-3 d-none" id="empty-state">
+                            <i class="bi bi-receipt"></i>
+                            <h6>No expenses yet.</h6>
+                            <p class="small text-secondary mb-2">Start tracking your spending.</p>
+                            <a href="{% url 'add_expense' %}" class="btn btn-primary btn-sm">Add Expense</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script src="{% static 'js/config.js' %}"></script>
+    <script src="{% static 'js/api.js' %}"></script>
+    <script src="{% static 'js/main.js' %}"></script>
+    <script src="{% static 'js/dashboard.js' %}"></script>
+</body>
+</html>

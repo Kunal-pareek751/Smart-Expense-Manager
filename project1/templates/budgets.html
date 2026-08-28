@@ -1,0 +1,319 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Budgets — SmartSpend</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="{% static 'css/style.css' %}" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary-custom sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="{% url 'dashboard' %}">
+                <i class="bi bi-wallet2 brand-icon"></i>SmartSpend
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'dashboard' %}"><i class="bi bi-speedometer2 me-1"></i>Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'expenses' %}"><i class="bi bi-receipt me-1"></i>Expenses</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="{% url 'budgets' %}"><i class="bi bi-speedometer me-1"></i>Budgets</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'reports' %}"><i class="bi bi-graph-up me-1"></i>Reports</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'ai_advisor' %}"><i class="bi bi-robot me-1"></i>AI Advisor</a>
+                    </li>
+                </ul>
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'profile' %}"><i class="bi bi-person-circle me-1"></i>Profile</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'settings' %}"><i class="bi bi-gear me-1"></i>Settings</a>
+                    </li>
+                    <li class="nav-item ms-lg-2">
+                        <a class="nav-link logout-link" href="{% url 'index' %}"><i class="bi bi-box-arrow-right me-1"></i>Logout</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container py-4">
+
+        <!-- Page Header -->
+        <div class="page-header d-flex flex-wrap justify-content-between align-items-center">
+            <div>
+                <h1>Budgets</h1>
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="{% url 'dashboard' %}" class="text-decoration-none">Dashboard</a></li>
+                        <li class="breadcrumb-item active">Budgets</li>
+                    </ol>
+                </nav>
+                <p class="text-secondary small mb-0">Set spending limits and stay on track with your financial goals.</p>
+            </div>
+            <div class="d-flex gap-2">
+                <button class="btn btn-outline-primary" onclick="openMonthlyBudgetModal()" title="Set or edit monthly budget">
+                    <i class="bi bi-wallet2 me-1"></i>Set Monthly Budget
+                </button>
+                <button class="btn btn-primary" onclick="openCreateCategoryModal()" title="Create a new category budget">
+                    <i class="bi bi-plus-lg me-1"></i>Create Budget
+                </button>
+            </div>
+        </div>
+
+        <div id="alert-container"></div>
+
+        <!-- Loading State -->
+        <div id="budgets-loading" class="d-none">
+            <div class="text-center py-5">
+                <div class="spinner-border text-primary" role="status">
+                    <span class="visually-hidden">Loading budgets...</span>
+                </div>
+                <p class="text-secondary mt-3">Loading budgets...</p>
+            </div>
+        </div>
+
+        <!-- Budget Content -->
+        <div id="budgets-content" class="d-none">
+
+            <!-- Month Selector + Summary Row -->
+            <div class="row g-3 mb-4">
+                <div class="col-lg-4">
+                    <div class="card h-100">
+                        <div class="card-body d-flex align-items-center gap-3">
+                            <div class="stat-icon bg-primary bg-opacity-10 text-primary-custom">
+                                <i class="bi bi-calendar3"></i>
+                            </div>
+                            <div>
+                                <label for="month-selector" class="form-label small text-secondary mb-0">Budget Month</label>
+                                <input type="month" class="form-control form-control-sm mt-1" id="month-selector" style="max-width:200px;">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-lg-2">
+                    <div class="card stat-card h-100">
+                        <div class="stat-label">Monthly Budget</div>
+                        <div class="stat-value" id="sum-budget">₹0</div>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-lg-2">
+                    <div class="card stat-card h-100">
+                        <div class="stat-label">Total Spent</div>
+                        <div class="stat-value" id="sum-spent">₹0</div>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-lg-2">
+                    <div class="card stat-card h-100">
+                        <div class="stat-label">Remaining</div>
+                        <div class="stat-value" id="sum-remaining">₹0</div>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-lg-2">
+                    <div class="card stat-card h-100">
+                        <div class="stat-label">Budget Usage <span class="badge bg-success ms-1" id="sum-status">On Track</span></div>
+                        <div class="stat-value" id="sum-usage">0%</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Overall Budget Progress -->
+            <div class="card mb-4">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <div>
+                            <h6 class="fw-bold mb-0"><span id="month-label">August 2026</span> Budget</h6>
+                        </div>
+                        <div class="text-end">
+                            <span class="badge bg-success" id="monthly-status">On Track</span>
+                            <div class="small text-secondary mt-1" id="monthly-status-msg">Spending is within a healthy range.</div>
+                        </div>
+                    </div>
+                    <div class="mb-2">
+                        <span class="fw-semibold" id="monthly-spent-text">₹0 of ₹20,000 spent</span>
+                        <span class="float-end fw-semibold" id="monthly-progress-text">0%</span>
+                    </div>
+                    <div class="progress mb-2" style="height: 14px;" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Monthly budget progress">
+                        <div class="progress-bar bg-success" id="monthly-progress-bar" style="width: 0%;"></div>
+                    </div>
+                    <div class="small text-secondary" id="monthly-remain-text">₹20,000 remaining</div>
+                </div>
+            </div>
+
+            <!-- Alerts + Insight Row -->
+            <div class="row g-4 mb-4">
+                <div class="col-lg-7">
+                    <div class="card h-100">
+                        <div class="card-header">
+                            <i class="bi bi-bell me-1"></i> Budget Alerts
+                        </div>
+                        <div class="card-body" id="budget-alerts">
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-5">
+                    <div class="card h-100">
+                        <div class="card-body" id="budget-insight">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Suggestions -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <i class="bi bi-lightbulb me-1"></i> Budget Suggestions
+                </div>
+                <div class="card-body" id="budget-suggestions">
+                </div>
+            </div>
+
+            <!-- Category Budgets Section -->
+            <div class="d-flex flex-wrap justify-content-between align-items-center mb-3">
+                <h5 class="fw-bold mb-0"><i class="bi bi-grid me-1"></i> Category Budgets</h5>
+                <div class="d-flex flex-wrap gap-1 mt-2 mt-md-0">
+                    <button class="btn btn-sm btn-outline-secondary budget-filter-btn active" data-filter="all">All</button>
+                    <button class="btn btn-sm btn-outline-success budget-filter-btn" data-filter="on-track">On Track</button>
+                    <button class="btn btn-sm btn-outline-info budget-filter-btn" data-filter="approaching">Approaching</button>
+                    <button class="btn btn-sm btn-outline-warning budget-filter-btn" data-filter="almost">Almost Reached</button>
+                    <button class="btn btn-sm btn-outline-danger budget-filter-btn" data-filter="exceeded">Exceeded</button>
+                </div>
+            </div>
+
+            <!-- Category Budget Cards Grid -->
+            <div class="row g-4" id="category-budgets-grid">
+                <!-- Rendered by JS -->
+            </div>
+
+            <!-- Empty State -->
+            <div class="card d-none" id="budget-empty-state">
+                <div class="empty-state">
+                    <i class="bi bi-wallet2"></i>
+                    <h5>No category budgets yet</h5>
+                    <p class="text-secondary mb-3">Create budgets for categories where you want better spending control.</p>
+                    <button class="btn btn-primary" onclick="openCreateCategoryModal()"><i class="bi bi-plus-lg me-1"></i>Create Budget</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Monthly Budget Modal -->
+    <div class="modal fade" id="monthlyBudgetModal" tabindex="-1" aria-labelledby="monthlyModalTitle" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="monthlyModalTitle">Set Monthly Budget</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <form id="monthly-budget-form" novalidate>
+                    <div class="modal-body">
+                        <div class="mb-3">
+                            <label for="monthly-budget-month" class="form-label">Month</label>
+                            <input type="month" class="form-control" id="monthly-budget-month" required>
+                            <div class="invalid-feedback"></div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="monthly-budget-amount" class="form-label">Budget Amount (₹)</label>
+                            <div class="input-group">
+                                <span class="input-group-text">₹</span>
+                                <input type="number" class="form-control" id="monthly-budget-amount" placeholder="0" min="0" step="1" required>
+                            </div>
+                            <div class="invalid-feedback"></div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-primary" id="monthly-submit-btn">Save Budget</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Category Budget Modal -->
+    <div class="modal fade" id="catBudgetModal" tabindex="-1" aria-labelledby="catModalTitle" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="catModalTitle">Create Category Budget</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <form id="cat-budget-form" novalidate>
+                    <div class="modal-body">
+                        <div class="mb-3">
+                            <label for="cat-budget-category" class="form-label">Category</label>
+                            <select class="form-select" id="cat-budget-category" required>
+                                <option value="" selected disabled>Select a category</option>
+                            </select>
+                            <div class="invalid-feedback"></div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="cat-budget-amount" class="form-label">Budget Amount (₹)</label>
+                            <div class="input-group">
+                                <span class="input-group-text">₹</span>
+                                <input type="number" class="form-control" id="cat-budget-amount" placeholder="0" min="0" step="1" required>
+                            </div>
+                            <div class="invalid-feedback"></div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-primary" id="cat-submit-btn">Create Budget</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div class="modal fade" id="deleteBudgetModal" tabindex="-1" aria-labelledby="deleteBudgetModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="deleteBudgetModalLabel"><i class="bi bi-exclamation-triangle text-danger me-2"></i>Delete Budget?</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    Are you sure you want to delete the <strong id="delete-budget-name"></strong> budget of <strong id="delete-budget-amount"></strong>?
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-danger" id="delete-budget-confirm">Delete Budget</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="app-footer mt-4">
+        <div class="container text-center">
+            <p class="mb-0 small">&copy; 2026 SmartSpend. Track smart, spend smarter.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{% static 'js/config.js' %}"></script>
+    <script src="{% static 'js/api.js' %}"></script>
+    <script src="{% static 'js/main.js' %}"></script>
+    <script src="{% static 'js/budgets.js' %}"></script>
+</body>
+</html>

@@ -1,0 +1,350 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports — SmartSpend</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="{% static 'css/style.css' %}" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary-custom sticky-top print-hide">
+        <div class="container">
+            <a class="navbar-brand" href="{% url 'dashboard' %}">
+                <i class="bi bi-wallet2 brand-icon"></i>SmartSpend
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'dashboard' %}"><i class="bi bi-speedometer2 me-1"></i>Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'expenses' %}"><i class="bi bi-receipt me-1"></i>Expenses</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'budgets' %}"><i class="bi bi-speedometer me-1"></i>Budgets</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="{% url 'reports' %}"><i class="bi bi-graph-up me-1"></i>Reports</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'ai_advisor' %}"><i class="bi bi-robot me-1"></i>AI Advisor</a>
+                    </li>
+                </ul>
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'profile' %}"><i class="bi bi-person-circle me-1"></i>Profile</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'settings' %}"><i class="bi bi-gear me-1"></i>Settings</a>
+                    </li>
+                    <li class="nav-item ms-lg-2">
+                        <a class="nav-link logout-link" href="{% url 'index' %}"><i class="bi bi-box-arrow-right me-1"></i>Logout</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container py-4">
+
+        <!-- Page Header -->
+        <div class="page-header d-flex flex-wrap justify-content-between align-items-center">
+            <div>
+                <h1>Reports & Analytics</h1>
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="{% url 'dashboard' %}" class="text-decoration-none">Dashboard</a></li>
+                        <li class="breadcrumb-item active">Reports</li>
+                    </ol>
+                </nav>
+                <p class="text-secondary small mb-0">Understand your spending patterns and make better financial decisions.</p>
+            </div>
+            <div class="d-flex gap-2 mt-2 mt-md-0 print-hide">
+                <button class="btn btn-outline-primary" id="export-csv-btn" title="Export report as CSV">
+                    <i class="bi bi-download me-1"></i>Export CSV
+                </button>
+                <button class="btn btn-outline-secondary" id="print-report-btn" title="Print this report">
+                    <i class="bi bi-printer me-1"></i>Print Report
+                </button>
+            </div>
+        </div>
+
+        <div id="alert-container"></div>
+
+        <!-- Filters -->
+        <div class="card mb-4 print-hide">
+            <div class="card-body">
+                <div class="row g-3 align-items-end">
+                    <div class="col-md-3">
+                        <label for="filter-month" class="form-label">Month</label>
+                        <select class="form-select" id="filter-month">
+                            <option value="2026-08" selected>August 2026</option>
+                            <option value="2026-07">July 2026</option>
+                            <option value="2026-06">June 2026</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <label for="filter-category" class="form-label">Category</label>
+                        <select class="form-select" id="filter-category">
+                            <option value="all">All Categories</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4 d-flex gap-2">
+                        <button class="btn btn-primary" id="apply-filters">
+                            <i class="bi bi-funnel me-1"></i>Apply Filters
+                        </button>
+                        <button class="btn btn-outline-secondary" id="reset-filters">
+                            <i class="bi bi-arrow-counterclockwise me-1"></i>Reset
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Loading State -->
+        <div id="report-loading" class="d-none">
+            <div class="text-center py-5">
+                <div class="spinner-border text-primary" role="status" style="width:3rem;height:3rem;">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+                <p class="text-secondary mt-3">Loading report...</p>
+            </div>
+        </div>
+
+        <!-- Error State -->
+        <div id="report-error" class="d-none">
+            <div class="empty-state">
+                <i class="bi bi-exclamation-triangle"></i>
+                <h5>Unable to load report</h5>
+                <p class="text-secondary mb-3">Please try again.</p>
+                <button class="btn btn-primary" id="retry-btn"><i class="bi bi-arrow-clockwise me-1"></i>Retry</button>
+            </div>
+        </div>
+
+        <!-- Empty State -->
+        <div id="report-empty-state" class="d-none">
+            <div class="empty-state">
+                <i class="bi bi-bar-chart-line"></i>
+                <h5>No expense data available</h5>
+                <p class="text-secondary mb-3">Add some expenses to generate your report.</p>
+                <a href="{% url 'add_expense' %}" class="btn btn-primary"><i class="bi bi-plus-lg me-1"></i>Add Expense</a>
+            </div>
+        </div>
+
+        <!-- Report Content -->
+        <div id="report-content" class="d-none">
+
+            <!-- Month Label -->
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h5 class="fw-bold mb-0"><span id="report-month-label">August 2026</span> Financial Overview</h5>
+            </div>
+
+            <!-- Summary Cards -->
+            <div class="row g-3 mb-4">
+                <div class="col-sm-6 col-lg">
+                    <div class="card stat-card h-100">
+                        <div class="d-flex align-items-center gap-2">
+                            <div class="stat-icon bg-success bg-opacity-10 text-success-custom" style="width:40px;height:40px;font-size:1.1rem;">
+                                <i class="bi bi-wallet2"></i>
+                            </div>
+                            <div>
+                                <div class="stat-label">Total Income</div>
+                                <div class="stat-value text-success-custom" id="rpt-income">₹0</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-lg">
+                    <div class="card stat-card h-100">
+                        <div class="d-flex align-items-center gap-2">
+                            <div class="stat-icon bg-danger bg-opacity-10 text-danger-custom" style="width:40px;height:40px;font-size:1.1rem;">
+                                <i class="bi bi-receipt"></i>
+                            </div>
+                            <div>
+                                <div class="stat-label">Total Expenses</div>
+                                <div class="stat-value text-danger-custom" id="rpt-expenses">₹0</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-lg">
+                    <div class="card stat-card h-100">
+                        <div class="d-flex align-items-center gap-2">
+                            <div class="stat-icon bg-primary bg-opacity-10 text-primary-custom" style="width:40px;height:40px;font-size:1.1rem;">
+                                <i class="bi bi-piggy-bank"></i>
+                            </div>
+                            <div>
+                                <div class="stat-label">Savings</div>
+                                <div class="stat-value" id="rpt-savings">₹0</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-lg">
+                    <div class="card stat-card h-100">
+                        <div class="d-flex align-items-center gap-2">
+                            <div class="stat-icon" style="background-color:rgba(23,162,184,0.1);color:var(--info);width:40px;height:40px;font-size:1.1rem;">
+                                <i class="bi bi-percent"></i>
+                            </div>
+                            <div>
+                                <div class="stat-label">Savings Rate</div>
+                                <div class="stat-value" id="rpt-savings-rate">0%</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-lg">
+                    <div class="card stat-card h-100">
+                        <div class="d-flex align-items-center gap-2">
+                            <div class="stat-icon bg-warning bg-opacity-10" style="color:var(--warning);width:40px;height:40px;font-size:1.1rem;">
+                                <i class="bi bi-speedometer"></i>
+                            </div>
+                            <div>
+                                <div class="stat-label">Budget Usage</div>
+                                <div class="stat-value" id="rpt-budget-usage">0%</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Financial Overview -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <i class="bi bi-bar-chart-line me-1"></i> Income vs Expenses vs Savings
+                </div>
+                <div class="card-body" id="financial-overview-body">
+                </div>
+            </div>
+
+            <!-- Charts Row 1 -->
+            <div class="row g-4 mb-4">
+                <div class="col-lg-5">
+                    <div class="card h-100">
+                        <div class="card-header">
+                            <i class="bi bi-pie-chart me-1"></i> Expenses by Category
+                        </div>
+                        <div class="card-body" style="min-height:300px;">
+                            <canvas id="rptCategoryChart" aria-label="Doughnut chart showing expenses by category" role="img"></canvas>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-7">
+                    <div class="card h-100">
+                        <div class="card-header">
+                            <i class="bi bi-graph-up me-1"></i> Monthly Spending Trend
+                        </div>
+                        <div class="card-body" style="min-height:300px;">
+                            <canvas id="rptMonthlyTrendChart" aria-label="Line chart showing monthly spending trend" role="img"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts Row 2 -->
+            <div class="row g-4 mb-4">
+                <div class="col-lg-7">
+                    <div class="card h-100">
+                        <div class="card-header">
+                            <i class="bi bi-bar-chart me-1"></i> Daily Spending — <span id="report-month-label-2">August 2026</span>
+                        </div>
+                        <div class="card-body" style="min-height:280px;">
+                            <canvas id="rptDailyChart" aria-label="Bar chart showing daily spending" role="img"></canvas>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-5">
+                    <div class="card h-100">
+                        <div class="card-header">
+                            <i class="bi bi-bar-chart-steps me-1"></i> Income vs Expenses
+                        </div>
+                        <div class="card-body" style="min-height:280px;">
+                            <canvas id="rptIncomeExpenseChart" aria-label="Bar chart comparing income vs expenses" role="img"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Analytics Row -->
+            <div class="row g-4 mb-4">
+                <div class="col-lg-4">
+                    <div class="card h-100">
+                        <div class="card-header">
+                            <i class="bi bi-list-ol me-1"></i> Top Spending Categories
+                        </div>
+                        <div class="card-body" id="top-categories-list">
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="card h-100">
+                        <div class="card-header">
+                            <i class="bi bi-arrow-up-circle me-1"></i> Highest Spending Category
+                        </div>
+                        <div class="card-body" id="highest-expense-card">
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="card h-100">
+                        <div class="card-header">
+                            <i class="bi bi-calendar3 me-1"></i> Average Daily Spending
+                        </div>
+                        <div class="card-body text-center">
+                            <div class="display-5 fw-bold" id="avg-daily-amount">₹0</div>
+                            <p class="text-secondary small mt-2 mb-0">Based on <span id="report-days-count">31</span> days in this month</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Comparison + Insights Row -->
+            <div class="row g-4 mb-4">
+                <div class="col-lg-5">
+                    <div class="card h-100">
+                        <div class="card-header">
+                            <i class="bi bi-arrow-left-right me-1"></i> Compared to Last Month
+                        </div>
+                        <div class="card-body" id="comparison-body">
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-7">
+                    <div class="card h-100">
+                        <div class="card-header">
+                            <i class="bi bi-lightbulb me-1"></i> Spending Insights
+                        </div>
+                        <div class="card-body" id="spending-insights">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="app-footer mt-4 print-hide">
+        <div class="container text-center">
+            <p class="mb-0 small">&copy; 2026 SmartSpend. Track smart, spend smarter.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script src="{% static 'js/config.js' %}"></script>
+    <script src="{% static 'js/api.js' %}"></script>
+    <script src="{% static 'js/main.js' %}"></script>
+    <script src="{% static 'js/reports.js' %}"></script>
+</body>
+</html>

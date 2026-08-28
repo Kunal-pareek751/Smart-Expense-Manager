@@ -1,0 +1,572 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartSpend — Smart Expense Manager</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="{% static 'css/style.css' %}" rel="stylesheet">
+</head>
+<body>
+
+    <!-- ============================== Navbar ============================== -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary-custom sticky-top" id="top-nav">
+        <div class="container">
+            <a class="navbar-brand" href="{% url 'index' %}">
+                <i class="bi bi-wallet2 brand-icon"></i>SmartSpend
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'dashboard' %}"><i class="bi bi-speedometer2 me-1 d-none d-lg-inline"></i>Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#features">Features</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#how-it-works">How It Works</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'login' %}">Login</a>
+                    </li>
+                    <li class="nav-item ms-lg-2">
+                        <a class="btn btn-light btn-sm px-3" href="{% url 'register' %}">Get Started</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ============================== Hero Section ============================== -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-5 mb-lg-0">
+                    <h1 class="hero-title">Take Control of Your Money.<br>Spend Smarter.</h1>
+                    <p class="lead mb-4">
+                        Track your expenses, manage your budget, understand your spending habits, and get personalized insights — all in one place.
+                    </p>
+                    <div class="d-flex flex-wrap gap-3">
+                        <a href="{% url 'register' %}" class="btn btn-light btn-lg px-4">
+                            <i class="bi bi-rocket-takeoff me-1"></i>Start Managing Expenses
+                        </a>
+                        <a href="{% url 'dashboard' %}" class="btn btn-outline-light btn-lg px-4">
+                            <i class="bi bi-grid me-1"></i>Explore Dashboard
+                        </a>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <!-- Dashboard Mockup -->
+                    <div class="hero-mockup">
+                        <div class="mockup-header">
+                            <span class="mockup-dot bg-danger"></span>
+                            <span class="mockup-dot bg-warning"></span>
+                            <span class="mockup-dot bg-success"></span>
+                            <span class="ms-auto text-white-50 small">SmartSpend Dashboard</span>
+                        </div>
+                        <div class="mockup-body">
+                            <div class="row g-2 mb-2">
+                                <div class="col-4">
+                                    <div class="mockup-stat">
+                                        <div class="small opacity-75">Total Balance</div>
+                                        <div class="fw-bold">$2,850</div>
+                                    </div>
+                                </div>
+                                <div class="col-4">
+                                    <div class="mockup-stat">
+                                        <div class="small opacity-75">Monthly Exp.</div>
+                                        <div class="fw-bold text-warning">$1,150</div>
+                                    </div>
+                                </div>
+                                <div class="col-4">
+                                    <div class="mockup-stat">
+                                        <div class="small opacity-75">Budget</div>
+                                        <div class="fw-bold text-success">$1,700</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Mini chart placeholder -->
+                            <div class="mockup-chart mb-2">
+                                <div class="d-flex align-items-end justify-content-between h-100 px-2 pb-1">
+                                    <div class="mockup-bar" style="height: 40%;"></div>
+                                    <div class="mockup-bar" style="height: 65%;"></div>
+                                    <div class="mockup-bar" style="height: 50%;"></div>
+                                    <div class="mockup-bar" style="height: 80%;"></div>
+                                    <div class="mockup-bar" style="height: 60%;"></div>
+                                    <div class="mockup-bar" style="height: 95%;"></div>
+                                    <div class="mockup-bar" style="height: 70%;"></div>
+                                    <div class="mockup-bar" style="height: 55%;"></div>
+                                    <div class="mockup-bar" style="height: 85%;"></div>
+                                    <div class="mockup-bar" style="height: 45%;"></div>
+                                    <div class="mockup-bar" style="height: 75%;"></div>
+                                    <div class="mockup-bar" style="height: 60%;"></div>
+                                </div>
+                            </div>
+                            <!-- Mini transactions -->
+                            <div class="mockup-tx">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="small"><i class="bi bi-cart-check me-1"></i>Groceries</span>
+                                    <span class="small fw-semibold">$52.30</span>
+                                </div>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="small"><i class="bi bi-bus-front me-1"></i>Bus Pass</span>
+                                    <span class="small fw-semibold">$65.00</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================== Trust / Value Strip ============================== -->
+    <section class="trust-strip">
+        <div class="container">
+            <div class="row text-center g-3 justify-content-center">
+                <div class="col-6 col-md-3">
+                    <div class="trust-item">
+                        <i class="bi bi-check-circle-fill text-success-custom me-1"></i>
+                        <span>Easy Expense Tracking</span>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="trust-item">
+                        <i class="bi bi-check-circle-fill text-success-custom me-1"></i>
+                        <span>Smart Budget Alerts</span>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="trust-item">
+                        <i class="bi bi-check-circle-fill text-success-custom me-1"></i>
+                        <span>Visual Reports</span>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="trust-item">
+                        <i class="bi bi-check-circle-fill text-success-custom me-1"></i>
+                        <span>Personalized Insights</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================== Features Section ============================== -->
+    <section id="features" class="section-padding">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="section-title">Everything You Need to Manage Your Money</h2>
+                <p class="section-subtitle">Simple tools to help you understand where your money goes.</p>
+            </div>
+            <div class="row g-4">
+                <!-- Feature 1 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="feature-card">
+                        <div class="feature-icon bg-primary bg-opacity-10 text-primary-custom">
+                            <i class="bi bi-wallet2"></i>
+                        </div>
+                        <h5 class="fw-semibold">Expense Tracking</h5>
+                        <p class="text-secondary mb-0">Record and organize your daily expenses by category, payment method, and date.</p>
+                    </div>
+                </div>
+                <!-- Feature 2 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="feature-card">
+                        <div class="feature-icon bg-success bg-opacity-10 text-success-custom">
+                            <i class="bi bi-speedometer2"></i>
+                        </div>
+                        <h5 class="fw-semibold">Smart Budgets</h5>
+                        <p class="text-secondary mb-0">Set monthly and category-based budgets and keep your spending under control.</p>
+                    </div>
+                </div>
+                <!-- Feature 3 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="feature-card">
+                        <div class="feature-icon" style="background-color: rgba(240,173,78,0.1); color: var(--warning);">
+                            <i class="bi bi-bell"></i>
+                        </div>
+                        <h5 class="fw-semibold">Budget Alerts</h5>
+                        <p class="text-secondary mb-0">Get notified when your spending approaches or exceeds your budget limits.</p>
+                    </div>
+                </div>
+                <!-- Feature 4 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="feature-card">
+                        <div class="feature-icon" style="background-color: rgba(23,162,184,0.1); color: var(--info);">
+                            <i class="bi bi-graph-up-arrow"></i>
+                        </div>
+                        <h5 class="fw-semibold">Visual Reports</h5>
+                        <p class="text-secondary mb-0">Understand your spending patterns through clear charts and monthly reports.</p>
+                    </div>
+                </div>
+                <!-- Feature 5 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="feature-card">
+                        <div class="feature-icon" style="background-color: rgba(111,66,193,0.1); color: #6f42c1;">
+                            <i class="bi bi-cash-stack"></i>
+                        </div>
+                        <h5 class="fw-semibold">Income Tracking</h5>
+                        <p class="text-secondary mb-0">Track your income and compare it with your monthly expenses.</p>
+                    </div>
+                </div>
+                <!-- Feature 6 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="feature-card">
+                        <div class="feature-icon" style="background-color: rgba(220,53,69,0.1); color: var(--danger);">
+                            <i class="bi bi-robot"></i>
+                        </div>
+                        <h5 class="fw-semibold">AI Spending Advice</h5>
+                        <p class="text-secondary mb-0">Get personalized suggestions based on your actual spending behavior.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================== How It Works ============================== -->
+    <section id="how-it-works" class="section-padding bg-light">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="section-title">How SmartSpend Works</h2>
+                <p class="section-subtitle">Four simple steps to better financial habits.</p>
+            </div>
+            <div class="row g-4 position-relative">
+                <!-- Step 1 -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="step-card text-center">
+                        <div class="step-number">1</div>
+                        <h5 class="fw-semibold">Create Your Account</h5>
+                        <p class="text-secondary mb-0">Create a secure personal account in seconds.</p>
+                    </div>
+                </div>
+                <!-- Step 2 -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="step-card text-center">
+                        <div class="step-number">2</div>
+                        <h5 class="fw-semibold">Add Your Expenses</h5>
+                        <p class="text-secondary mb-0">Record your daily expenses and categorize them.</p>
+                    </div>
+                </div>
+                <!-- Step 3 -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="step-card text-center">
+                        <div class="step-number">3</div>
+                        <h5 class="fw-semibold">Set Your Budget</h5>
+                        <p class="text-secondary mb-0">Create monthly and category-based spending limits.</p>
+                    </div>
+                </div>
+                <!-- Step 4 -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="step-card text-center">
+                        <div class="step-number">4</div>
+                        <h5 class="fw-semibold">Understand & Improve</h5>
+                        <p class="text-secondary mb-0">Use reports, alerts, and AI recommendations to improve.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================== Dashboard Preview ============================== -->
+    <section class="section-padding">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="section-title">See Where Your Money Goes</h2>
+                <p class="section-subtitle">Get a complete view of your financial activity from a single dashboard.</p>
+            </div>
+            <div class="dashboard-preview-wrapper">
+                <div class="row g-3 mb-4">
+                    <div class="col-sm-6 col-lg-3">
+                        <div class="card stat-card">
+                            <div class="stat-label">Monthly Income</div>
+                            <div class="stat-value text-success-custom">$30,000</div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 col-lg-3">
+                        <div class="card stat-card">
+                            <div class="stat-label">Monthly Expenses</div>
+                            <div class="stat-value text-danger-custom">$11,500</div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 col-lg-3">
+                        <div class="card stat-card">
+                            <div class="stat-label">Remaining</div>
+                            <div class="stat-value">$18,500</div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 col-lg-3">
+                        <div class="card stat-card">
+                            <div class="stat-label">Budget</div>
+                            <div class="stat-value" style="color: var(--info);">$20,000</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row g-4">
+                    <!-- Category Chart Placeholder -->
+                    <div class="col-lg-5">
+                        <div class="card h-100">
+                            <div class="card-header fw-semibold">
+                                <i class="bi bi-pie-chart me-1"></i> Spending by Category
+                            </div>
+                            <div class="card-body">
+                                <div class="chart-placeholder">
+                                    <div class="chart-bars-horizontal">
+                                        <div class="chart-bar-row">
+                                            <span class="chart-bar-label">Food</span>
+                                            <div class="chart-bar-track"><div class="chart-bar-fill" style="width: 65%; background: var(--warning);"></div></div>
+                                            <span class="chart-bar-value">$5,500</span>
+                                        </div>
+                                        <div class="chart-bar-row">
+                                            <span class="chart-bar-label">Transport</span>
+                                            <div class="chart-bar-track"><div class="chart-bar-fill" style="width: 30%; background: var(--info);"></div></div>
+                                            <span class="chart-bar-value">$2,500</span>
+                                        </div>
+                                        <div class="chart-bar-row">
+                                            <span class="chart-bar-label">Shopping</span>
+                                            <div class="chart-bar-track"><div class="chart-bar-fill" style="width: 50%; background: #6f42c1;"></div></div>
+                                            <span class="chart-bar-value">$4,200</span>
+                                        </div>
+                                        <div class="chart-bar-row">
+                                            <span class="chart-bar-label">Utilities</span>
+                                            <div class="chart-bar-track"><div class="chart-bar-fill" style="width: 15%; background: var(--success);"></div></div>
+                                            <span class="chart-bar-value">$1,300</span>
+                                        </div>
+                                        <div class="chart-bar-row">
+                                            <span class="chart-bar-label">Other</span>
+                                            <div class="chart-bar-track"><div class="chart-bar-fill" style="width: 10%; background: var(--text-muted);"></div></div>
+                                            <span class="chart-bar-value">$800</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Monthly Trend Placeholder -->
+                    <div class="col-lg-7">
+                        <div class="card h-100">
+                            <div class="card-header fw-semibold">
+                                <i class="bi bi-graph-up me-1"></i> Monthly Spending Trend
+                            </div>
+                            <div class="card-body">
+                                <div class="chart-placeholder">
+                                    <div class="chart-bars-vertical">
+                                        <div class="vbar-col"><div class="vbar" style="height: 55%;"><span class="vbar-label">Jan</span></div></div>
+                                        <div class="vbar-col"><div class="vbar" style="height: 70%;"><span class="vbar-label">Feb</span></div></div>
+                                        <div class="vbar-col"><div class="vbar" style="height: 45%;"><span class="vbar-label">Mar</span></div></div>
+                                        <div class="vbar-col"><div class="vbar" style="height: 80%;"><span class="vbar-label">Apr</span></div></div>
+                                        <div class="vbar-col"><div class="vbar" style="height: 65%;"><span class="vbar-label">May</span></div></div>
+                                        <div class="vbar-col"><div class="vbar" style="height: 90%;"><span class="vbar-label">Jun</span></div></div>
+                                        <div class="vbar-col"><div class="vbar" style="height: 75%;"><span class="vbar-label">Jul</span></div></div>
+                                        <div class="vbar-col"><div class="vbar active" style="height: 60%;"><span class="vbar-label">Aug</span></div></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Recent Transactions -->
+                <div class="card mt-4">
+                    <div class="card-header fw-semibold">
+                        <i class="bi bi-clock-history me-1"></i> Recent Transactions
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="table-responsive">
+                            <table class="table table-hover mb-0">
+                                <thead>
+                                    <tr>
+                                        <th>Description</th>
+                                        <th>Category</th>
+                                        <th>Date</th>
+                                        <th class="text-end">Amount</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Textbook — Data Structures</td>
+                                        <td><span class="badge bg-primary">Education</span></td>
+                                        <td>Aug 15, 2026</td>
+                                        <td class="text-end">$45.99</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Coffee &amp; Snacks</td>
+                                        <td><span class="badge bg-warning text-dark">Food</span></td>
+                                        <td>Aug 14, 2026</td>
+                                        <td class="text-end">$8.50</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Monthly Bus Pass</td>
+                                        <td><span class="badge bg-info">Transport</span></td>
+                                        <td>Aug 12, 2026</td>
+                                        <td class="text-end">$65.00</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================== AI Advisor Section ============================== -->
+    <section class="section-padding bg-light">
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-5">
+                    <h2 class="section-title">Your Spending, Explained.</h2>
+                    <p class="text-secondary mb-4">
+                        SmartSpend analyzes your spending patterns and helps you identify where you can save money.
+                    </p>
+                    <a href="{% url 'ai_advisor' %}" class="btn btn-primary btn-lg px-4">
+                        <i class="bi bi-robot me-1"></i>Explore AI Advisor
+                    </a>
+                </div>
+                <div class="col-lg-7">
+                    <!-- Advice Card 1 -->
+                    <div class="ai-advice-card mb-3">
+                        <div class="d-flex justify-content-between align-items-start mb-2">
+                            <div>
+                                <span class="fw-semibold fs-5">Food Spending</span>
+                                <span class="ms-2 fw-bold text-danger-custom">$5,500</span>
+                            </div>
+                            <span class="badge bg-warning text-dark">High</span>
+                        </div>
+                        <p class="text-secondary mb-3">You're spending more on food than last month.</p>
+                        <div class="ai-suggestion">
+                            <i class="bi bi-lightbulb me-1 text-warning"></i>
+                            <span class="small fw-semibold">Suggestion:</span>
+                            <span class="small text-secondary"> Try reducing food expenses by $1,000 next month.</span>
+                        </div>
+                    </div>
+                    <!-- Advice Card 2 -->
+                    <div class="ai-advice-card">
+                        <div class="d-flex justify-content-between align-items-start mb-2">
+                            <div>
+                                <span class="fw-semibold fs-5">Shopping</span>
+                                <span class="ms-2 fw-bold text-danger-custom">$4,200</span>
+                            </div>
+                            <span class="badge bg-info">Watch</span>
+                        </div>
+                        <p class="text-secondary mb-3">Shopping represents a significant portion of your monthly spending.</p>
+                        <div class="ai-suggestion">
+                            <i class="bi bi-lightbulb me-1 text-warning"></i>
+                            <span class="small fw-semibold">Suggestion:</span>
+                            <span class="small text-secondary"> Set a monthly shopping budget to control unnecessary purchases.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================== Benefits Section ============================== -->
+    <section class="section-padding">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="section-title">Built for Smarter Financial Habits</h2>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-3">
+                    <div class="benefit-card text-center">
+                        <div class="benefit-icon">
+                            <i class="bi bi-receipt"></i>
+                        </div>
+                        <h6 class="fw-semibold">Track Every Expense</h6>
+                        <p class="text-secondary small mb-0">Know exactly where your money goes.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="benefit-card text-center">
+                        <div class="benefit-icon">
+                            <i class="bi bi-shield-exclamation"></i>
+                        </div>
+                        <h6 class="fw-semibold">Avoid Overspending</h6>
+                        <p class="text-secondary small mb-0">Get alerts before your budget gets out of control.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="benefit-card text-center">
+                        <div class="benefit-icon">
+                            <i class="bi bi-eye"></i>
+                        </div>
+                        <h6 class="fw-semibold">Understand Your Habits</h6>
+                        <p class="text-secondary small mb-0">Use reports to identify spending patterns.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="benefit-card text-center">
+                        <div class="benefit-icon">
+                            <i class="bi bi-lightbulb"></i>
+                        </div>
+                        <h6 class="fw-semibold">Make Better Decisions</h6>
+                        <p class="text-secondary small mb-0">Use personalized recommendations to improve your finances.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================== CTA Section ============================== -->
+    <section class="cta-section">
+        <div class="container text-center">
+            <h2 class="cta-title">Start Taking Control of Your Spending</h2>
+            <p class="cta-text">Track your expenses, set your budget, and build better financial habits.</p>
+            <a href="{% url 'register' %}" class="btn btn-light btn-lg px-5">
+                <i class="bi bi-rocket-takeoff me-1"></i>Create Free Account
+            </a>
+        </div>
+    </section>
+
+    <!-- ============================== Footer ============================== -->
+    <footer class="app-footer">
+        <div class="container">
+            <div class="row g-4 mb-4">
+                <div class="col-lg-4">
+                    <h5 class="text-white fw-bold mb-3">
+                        <i class="bi bi-wallet2 me-1"></i>SmartSpend
+                    </h5>
+                    <p class="mb-0">A simple way to track expenses, manage budgets, and understand your spending.</p>
+                </div>
+                <div class="col-lg-2 col-md-4">
+                    <h6 class="text-white fw-semibold mb-3">Product</h6>
+                    <ul class="list-unstyled footer-links">
+                        <li><a href="{% url 'dashboard' %}">Dashboard</a></li>
+                        <li><a href="{% url 'expenses' %}">Expenses</a></li>
+                        <li><a href="{% url 'budgets' %}">Budgets</a></li>
+                        <li><a href="{% url 'reports' %}">Reports</a></li>
+                        <li><a href="{% url 'ai_advisor' %}">AI Advisor</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-4">
+                    <h6 class="text-white fw-semibold mb-3">Account</h6>
+                    <ul class="list-unstyled footer-links">
+                        <li><a href="{% url 'login' %}">Login</a></li>
+                        <li><a href="{% url 'register' %}">Register</a></li>
+                        <li><a href="{% url 'profile' %}">Profile</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 col-md-4">
+                    <h6 class="text-white fw-semibold mb-3">About</h6>
+                    <p class="small mb-0">SmartSpend is designed to help students manage their personal finances with ease.</p>
+                </div>
+            </div>
+            <hr class="border-secondary">
+            <div class="text-center">
+                <p class="mb-0 small">&copy; 2026 SmartSpend. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{% static 'js/config.js' %}"></script>
+    <script src="{% static 'js/api.js' %}"></script>
+    <script src="{% static 'js/main.js' %}"></script>
+</body>
+</html>
